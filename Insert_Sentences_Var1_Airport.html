@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<title>Sakinių įterpimas — Variantas 1 (Oro uostas)</title>
+<style>
+  body{font-family:Arial, sans-serif; margin:40px; line-height:1.6; color:#111827}
+  h1{color:#1d4ed8; margin-bottom:6px}
+  h2{color:#334155; margin-top:22px}
+  .card{border:1px solid #e5e7eb; border-radius:12px; padding:16px; background:#fff}
+  select{padding:4px 8px; border:1px solid #cbd5e1; border-radius:8px; margin-left:6px; margin-right:6px}
+  .btn{padding:8px 14px; border-radius:10px; border:1px solid #cbd5e1; background:#f1f5f9; cursor:pointer; margin-right:8px}
+  .btn:hover{background:#e2e8f0}
+  .ok{color:#047857; font-weight:700}
+  .bad{color:#b91c1c; font-weight:700}
+  .result{margin-top:14px; font-weight:700}
+  .sticky{position:sticky; bottom:0; background:#ffffffcc; backdrop-filter: blur(6px); padding:10px; border-top:1px solid #e5e7eb; margin-top:14px}
+  .muted{color:#6b7280; font-size:.92em}
+</style>
+</head>
+<body>
+  <h1>Sakinių įterpimas — Variantas 1 (Oro uostas)</h1>
+  <p class="muted">Skaitydami tekstą raskite, kur turėtų būti iš teksto išimti sakiniai A–H. Sakinių yra daugiau. <strong>0 – pavyzdys.</strong></p>
+
+  <h2>Tekstas</h2>
+  <div class="card">Pastaraisiais metais Vilniaus oro uostas pasikeitė neatpažįstamai. Keleivių patogumui buvo įrengtas naujas išvykimo terminalas. <strong>(0) Pavyzdys: Kiekvieną dieną oro uostą kerta daugiau nei 15 tūkstančių žmonių.</strong>
+Modernizuotos saugumo patikros zonos leidžia keliautojams greičiau pereiti kontrolę. <strong>(11)</strong> <select id='sel11'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+Po rekonstrukcijos terminale atsirado daugiau kavinių ir parduotuvių. Keliautojai gali ne tik pavalgyti ar nusipirkti suvenyrų, bet ir pasinaudoti patogiomis poilsio erdvėmis. <strong>(12)</strong> <select id='sel12'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+Įrengtos naujos informacinės sistemos padeda keleiviams orientuotis didelėje erdvėje. Dideliuose ekranuose rodomi skrydžių tvarkaraščiai, vartų numeriai, pranešimai apie vėlavimus. <strong>(13)</strong> <select id='sel13'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+Oro uosto atstovas sako, kad keleiviams itin svarbus sklandus susisiekimas su miesto centru. Todėl buvo sustiprintas viešojo transporto tinklas. <strong>(14)</strong> <select id='sel14'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+Kartu oro uostas daug dėmesio skiria aplinkosaugai. Naujos sistemos leidžia sumažinti energijos sąnaudas ir triukšmo taršą. <strong>(15)</strong> <select id='sel15'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+Pasak oro uosto vadovybės, visos šios investicijos yra ilgalaikės. Jų tikslas – užtikrinti, kad kelionė būtų maloni ir patogi nuo pirmųjų minučių. <strong>(16)</strong> <select id='sel16'><option value=''>—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+
+  <h2>Sakiniai (A–H)</h2>
+  <div class="card">
+    <ol>
+      <li><strong>A</strong> Čia keleiviai ras ir specialias darbo vietas su elektros lizdais bei greituoju internetu.</li><li><strong>B</strong> Pavyzdžiui, iš oro uosto į centrą dabar kas 10 minučių kursuoja nauji autobusai.</li><li><strong>C</strong> Todėl oro uoste pradėtos naudoti atsinaujinančios energijos technologijos.</li><li><strong>D</strong> Išvykimo salėje taip pat įrengtos vietos muzikos koncertams ir parodoms.</li><li><strong>E</strong> Kiekvieną dieną oro uostą kerta daugiau nei 15 tūkstančių žmonių.</li><li><strong>F</strong> Be to, keleiviai, skrendantys į Šengeno šalis, turi atskirą patikros liniją.</li><li><strong>G</strong> Tokie sprendimai leidžia sutrumpinti eiles ir sutaupyti keleivių laiką.</li><li><strong>H</strong> Todėl planuojama, kad artimiausiu metu keleivių skaičius dar padidės.</li>
+    </ol>
+    <p class="muted">Pastaba: (0) jau įterptas kaip pavyzdys.</p>
+  </div>
+
+  <div class="sticky">
+    <button class="btn" onclick="checkAnswers()">Patikrinti</button>
+    <button class="btn" onclick="resetAll()">Iš naujo</button>
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+const correct = {11:'F',12:'A',13:'G',14:'B',15:'C',16:'H'};
+function checkAnswers(){
+  let score=0, total=Object.keys(correct).length, missing=[];
+  for (const k of [11,12,13,14,15,16]){
+    const v = document.getElementById('sel'+k).value;
+    if(!v) missing.push(k);
+  }
+  if(missing.length>0){
+    document.getElementById('result').innerHTML = '⚠️ Neužpildyta: '+missing.join(', ');
+    return;
+  }
+  for (const k of [11,12,13,14,15,16]){
+    const sel = document.getElementById('sel'+k);
+    if(sel.value === correct[k]){ sel.style.outline='2px solid #22c55e'; sel.style.outlineOffset='2px'; score++; }
+    else { sel.style.outline='2px solid #ef4444'; sel.style.outlineOffset='2px'; }
+    sel.disabled=true;
+  }
+  const pct = Math.round(100*score/total);
+  document.getElementById('result').textContent = 'Rezultatas: ' + score + ' iš ' + total + ' (' + pct + '%). Teisingi atsakymai: 11–F; 12–A; 13–G; 14–B; 15–C; 16–H.';
+}
+function resetAll(){
+  for (const k of [11,12,13,14,15,16]){
+    const sel = document.getElementById('sel'+k);
+    sel.value='';
+    sel.style.outline='none';
+    sel.disabled=false;
+  }
+  document.getElementById('result').textContent='';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
